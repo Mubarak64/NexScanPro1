@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer account profile and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "whatsappConsent": { "type": "boolean" },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "instagramHandle": { "type": "string", "maxLength": 100 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "youtubeChannel": { "type": "string", "maxLength": 300 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "status", "whatsappConsent", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Platform administrator registry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "Admin"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "status", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Team staff account with granular role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "Admin", "Manager", "Service Staff", "Support Staff"] },
+        "permissions": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "permissions", "status", "createdAt", "updatedAt"]
+    },
+    "MembershipPlan": {
+      "title": "MembershipPlan",
+      "description": "Configurable membership tier",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "durationDays": { "type": "number" },
+        "priceInr": { "type": "number" },
+        "creditsIncluded": { "type": "number" },
+        "includedServices": { "type": "array" },
+        "usageLimit": { "type": "string", "maxLength": 160 },
+        "revisionLimit": { "type": "number" },
+        "supportPriority": { "type": "string", "enum": ["Standard", "Priority", "Dedicated", "VIP Concierge"] },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "billingCycle", "durationDays", "priceInr", "creditsIncluded", "revisionLimit", "supportPriority", "active", "createdAt", "updatedAt"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "Customer membership subscription record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "planId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planName": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "expired", "cancelled", "pending"] },
+        "pricePaidInr": { "type": "number" },
+        "creditsGranted": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 64 },
+        "expiryDate": { "type": "string", "maxLength": 64 },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "actionType": { "type": "string", "enum": ["purchase", "upgrade", "downgrade", "renewal", "admin_activation", "admin_extension"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "planId", "planName", "status", "pricePaidInr", "creditsGranted", "startDate", "expiryDate", "createdAt", "updatedAt"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Digital service marketplace category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "active", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Digital service listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "priceInr": { "type": "number" },
+        "creditCost": { "type": "number" },
+        "deliveryDays": { "type": "number" },
+        "requiredInfo": { "type": "string", "maxLength": 1000 },
+        "eligiblePlans": { "type": "array" },
+        "revisionLimit": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "categoryId", "categoryName", "priceInr", "creditCost", "deliveryDays", "revisionLimit", "active", "createdAt", "updatedAt"]
+    },
+    "ServiceOrder": {
+      "title": "ServiceOrder",
+      "description": "Customer digital service order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceName": { "type": "string", "maxLength": 140 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Under Review", "Quotation Sent", "Awaiting Payment", "Confirmed", "Assigned", "In Progress", "Revision Requested", "Completed", "Cancelled", "Refunded"]
+        },
+        "requirements": { "type": "string", "maxLength": 4000 },
+        "referenceLinks": { "type": "string", "maxLength": 1000 },
+        "quotationInr": { "type": "number" },
+        "amountPaidInr": { "type": "number" },
+        "creditsUsed": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["pending", "credits", "razorpay", "manual"] },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "revisionCount": { "type": "number" },
+        "maxRevisions": { "type": "number" },
+        "revisionNotes": { "type": "string", "maxLength": 2000 },
+        "deliverableNotes": { "type": "string", "maxLength": 2000 },
+        "deliverableUrls": { "type": "array" },
+        "requestNonce": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "serviceId", "serviceName", "status", "requirements", "revisionCount", "maxRevisions", "createdAt", "updatedAt"]
+    },
+    "WebAppProject": {
+      "title": "WebAppProject",
+      "description": "Custom website or Android app development project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "projectType": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "budgetRange": { "type": "string", "maxLength": 80 },
+        "referenceLinks": { "type": "string", "maxLength": 1000 },
+        "quotationInr": { "type": "number" },
+        "amountPaidInr": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Under Review", "Quotation Sent", "Awaiting Payment", "Confirmed", "In Progress", "Revision Requested", "Completed", "Cancelled"]
+        },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 120 },
+        "deadline": { "type": "string", "maxLength": 64 },
+        "milestones": { "type": "array" },
+        "feedbackNotes": { "type": "string", "maxLength": 2000 },
+        "revisionCount": { "type": "number" },
+        "finalDeliveryUrls": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectNumber", "userId", "title", "projectType", "description", "status", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Payment gateway or manual payment transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "purpose": { "type": "string", "enum": ["membership", "order", "project", "credit_topup"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "amountInr": { "type": "number" },
+        "discountInr": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "gateway": { "type": "string", "enum": ["razorpay", "credits", "manual"] },
+        "razorpayOrderId": { "type": "string", "maxLength": 128 },
+        "razorpayPaymentId": { "type": "string", "maxLength": 128 },
+        "verificationToken": { "type": "string", "maxLength": 256 },
+        "status": { "type": "string", "enum": ["created", "verified", "pending_manual", "failed", "refunded"] },
+        "receiptNumber": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "purpose", "referenceId", "amountInr", "currency", "gateway", "status", "receiptNumber", "createdAt", "updatedAt"]
+    },
+    "RefundRequest": {
+      "title": "RefundRequest",
+      "description": "Customer refund request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "referenceType": { "type": "string", "enum": ["membership", "order", "project"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "amountInr": { "type": "number" },
+        "creditsToRestore": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["requested", "approved", "processed", "rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "transactionId", "referenceType", "referenceId", "amountInr", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "CreditWallet": {
+      "title": "CreditWallet",
+      "description": "Customer service credit wallet",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "availableCredits": { "type": "number" },
+        "usedCredits": { "type": "number" },
+        "totalEarnedCredits": { "type": "number" },
+        "expiryDate": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "availableCredits", "usedCredits", "totalEarnedCredits", "updatedAt"]
+    },
+    "CreditLedgerEntry": {
+      "title": "CreditLedgerEntry",
+      "description": "Immutable credit wallet transaction ledger",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["credit_grant", "service_deduction", "refund_credit", "admin_adjustment", "expiry"] },
+        "amount": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "referenceType": { "type": "string", "maxLength": 40 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 300 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "amount", "balanceAfter", "idempotencyKey", "description", "actorUid", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support ticket",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ticketNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Waiting for Customer", "Resolved", "Closed"] },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ticketNumber", "userId", "category", "subject", "description", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Support, order, project, or WhatsApp CRM message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadType": { "type": "string", "enum": ["ticket", "order", "project", "whatsapp"] },
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["customer", "admin", "staff", "system"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "channel": { "type": "string", "enum": ["portal", "whatsapp", "email"] },
+        "deliveryStatus": { "type": "string", "maxLength": 40 },
+        "templateName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "threadType", "threadId", "userId", "senderUid", "senderName", "senderRole", "body", "channel", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientRole": { "type": "string", "enum": ["customer", "admin"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "maxLength": 60 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "recipientRole", "title", "body", "read", "createdAt"]
+    },
+    "FileAsset": {
+      "title": "FileAsset",
+      "description": "Uploaded file attachment metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contextType": { "type": "string", "enum": ["order", "project", "ticket", "deliverable", "profile"] },
+        "contextId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "downloadUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "contextType", "contextId", "fileName", "mimeType", "sizeBytes", "downloadUrl", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional coupon code",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minOrderInr": { "type": "number" },
+        "eligiblePlanIds": { "type": "array" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "expiryDate": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "discountType", "discountValue", "minOrderInr", "maxUses", "usedCount", "active", "createdAt", "updatedAt"]
+    },
+    "ServiceReview": {
+      "title": "ServiceReview",
+      "description": "Customer review for a completed service order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "serviceId", "orderId", "rating", "comment", "approved", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and admin audit log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorRole": { "type": "string", "maxLength": 60 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetCollection": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    },
+    "SocialRequest": {
+      "title": "SocialRequest",
+      "description": "Social media campaign, content calendar, and post approval item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "platform": { "type": "string", "enum": ["Instagram", "LinkedIn", "YouTube", "X", "Facebook"] },
+        "requestType": { "type": "string", "enum": ["Post Design", "Caption Writing", "Content Calendar", "Profile Optimization", "Monthly Package", "Performance Report"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brief": { "type": "string", "maxLength": 2000 },
+        "scheduledDate": { "type": "string", "maxLength": 40 },
+        "captionDraft": { "type": "string", "maxLength": 2200 },
+        "assetUrl": { "type": "string", "maxLength": 1000 },
+        "reportSummary": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Requested", "In Design", "Awaiting Approval", "Approved", "Changes Requested", "Delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "platform", "requestType", "title", "brief", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Configurable public website, branding, tax, currency, and security settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "siteName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "faviconUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "defaultTheme": { "type": "string", "enum": ["dark", "light"] },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "taxPercent": { "type": "number" },
+        "allowManualPayment": { "type": "boolean" },
+        "emailNotificationsEnabled": { "type": "boolean" },
+        "whatsappNotificationsEnabled": { "type": "boolean" },
+        "socialLinks": { "type": "object" },
+        "heroTitle": { "type": "string", "maxLength": 240 },
+        "heroSubtitle": { "type": "string", "maxLength": 600 },
+        "aboutContent": { "type": "string", "maxLength": 4000 },
+        "faqItems": { "type": "array" },
+        "termsContent": { "type": "string", "maxLength": 8000 },
+        "privacyContent": { "type": "string", "maxLength": 8000 },
+        "refundContent": { "type": "string", "maxLength": 8000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "siteName", "currency", "taxPercent", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Customer profile records" },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminMember" }, "description": "Admin role records" },
+    "/staff/{staffId}": { "schema": { "$ref": "#/entities/StaffMember" }, "description": "Staff team records" },
+    "/plans/{planId}": { "schema": { "$ref": "#/entities/MembershipPlan" }, "description": "Membership pricing plans" },
+    "/memberships/{membershipId}": { "schema": { "$ref": "#/entities/Membership" }, "description": "Customer membership subscriptions" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/ServiceCategory" }, "description": "Marketplace categories" },
+    "/services/{serviceId}": { "schema": { "$ref": "#/entities/ServiceItem" }, "description": "Digital services catalog" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/ServiceOrder" }, "description": "Service orders" },
+    "/projects/{projectId}": { "schema": { "$ref": "#/entities/WebAppProject" }, "description": "Custom web & app projects" },
+    "/transactions/{transactionId}": { "schema": { "$ref": "#/entities/Transaction" }, "description": "Payment transactions" },
+    "/refunds/{refundId}": { "schema": { "$ref": "#/entities/RefundRequest" }, "description": "Refund requests" },
+    "/credit_wallets/{userId}": { "schema": { "$ref": "#/entities/CreditWallet" }, "description": "Customer credit balances" },
+    "/credit_ledger/{ledgerId}": { "schema": { "$ref": "#/entities/CreditLedgerEntry" }, "description": "Immutable credit ledger entries" },
+    "/tickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Support tickets" },
+    "/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Support, order, project, and WhatsApp messages" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "In-app notifications" },
+    "/files/{fileId}": { "schema": { "$ref": "#/entities/FileAsset" }, "description": "Uploaded file metadata" },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Discount coupons" },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/ServiceReview" }, "description": "Service reviews" },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable audit logs" },
+    "/social_requests/{requestId}": { "schema": { "$ref": "#/entities/SocialRequest" }, "description": "Social media requests & approvals" },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/SiteSettings" }, "description": "Site branding, public content, and configuration" }
+  }
+}
